@@ -1,5 +1,6 @@
 import { Header } from '../components/Header';
 import './orders.css'
+import { Link } from 'react-router';  
 
 
   export function OrdersPage() {
@@ -9,6 +10,7 @@ import './orders.css'
      <>
 
      <title>Orders</title>
+     <link rel="icon" type="image/svg+xml" href="orders-favicon.png" />
 
     <Header />
 
@@ -58,11 +60,11 @@ import './orders.css'
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
 
             <div className="product-image-container">
@@ -86,11 +88,11 @@ import './orders.css'
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -137,11 +139,11 @@ import './orders.css'
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to="/tracking">
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </div>
         </div>

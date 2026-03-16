@@ -14,6 +14,9 @@
   right: 0;
   height: 60px;
 }
+.header .orders-link.active {
+  text-decoration: underline; 
+}
 
 .header .left-section {
   width: 208px;
