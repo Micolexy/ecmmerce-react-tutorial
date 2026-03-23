@@ -1,4 +1,4 @@
-import {Header} from '../components/Header'
+import {Header} from '../../components/Header'
 import './tracking.css'
 import { Link } from 'react-router';  
 

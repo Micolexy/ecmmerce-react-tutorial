@@ -1,8 +1,8 @@
 import "./Homepage.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { Header } from "../components/Header";
-import { formatMoney } from "../utils/money";
+import { Header } from "../../components/Header";
+import { formatMoney } from "../../utils/money";
 
 
 export function HomePage({cart}) {
@@ -11,10 +11,11 @@ export function HomePage({cart}) {
    
 
      useEffect(() => {
-         axios.get('/api/products')
-         .then((response) => {
-            setProducts(response.data);
-        });
+       const getHomeData = async () => {
+          const response = await axios.get('/api/products')
+          setProducts(response.data);
+       }
+       getHomeData()
      }, []);
      
 
