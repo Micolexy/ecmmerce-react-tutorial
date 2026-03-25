@@ -15,12 +15,17 @@ export function CheckoutPage({ cart, loadCart }) {
         "/api/delivery-options?expand=estimateDeliveryTime",
       );
       setDeliveryOptions(response.data);
-
-      response = await axios.get("/api/payment-summary");
-      setPaymentSummary(response.data);
     };
     fetchCheckoutData();
   }, []);
+  
+  useEffect(() => {
+    const fetchSummaryData = async () => {
+      const response =  await axios.get("/api/payment-summary");
+      setPaymentSummary(response.data);
+    };
+    fetchSummaryData();
+  }, [cart]);
 
   return (
     <>
@@ -88,11 +93,17 @@ export function CheckoutPage({ cart, loadCart }) {
                           if (deliveryOption.priceCents > 0) {
                             priceString = `${formatMoney(deliveryOption.priceCents)} - shipping`;
                           }
+                          const updateDeliveryOption = async () => {
+                             await axios.put(`/api/cart-items/${cartItem.productId}`, 
+                              {deliveryOptionId: deliveryOption.id});
+                              await loadCart();
+                          }
 
                           return (
                             <div
                               key={deliveryOption.id}
                               className="delivery-option"
+                              onClick={ updateDeliveryOption}
                             >
                               <input
                                 type="radio"
@@ -100,6 +111,7 @@ export function CheckoutPage({ cart, loadCart }) {
                                   deliveryOption.id ===
                                   cartItem.deliveryOptionId
                                 }
+                                onChange={() => {}}
                                 className="delivery-option-input"
                                 name={`delivery-option-${cartItem.productId}`}
                               />
