@@ -5,20 +5,22 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 
-export function CheckoutPage({ cart }) {
+export function CheckoutPage({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummarry, setPaymentSummary] = useState(null);
 
-   useEffect(() => {
-       const fetchCheckoutData = async () => {
-          let response = await axios.get("/api/delivery-options?expand=estimateDeliveryTime")
-          setDeliveryOptions(response.data);
-       
-           response = await axios.get("/api/payment-summary")
-          setPaymentSummary(response.data);
-       }
-       fetchCheckoutData()
-     }, []);
+  useEffect(() => {
+    const fetchCheckoutData = async () => {
+      let response = await axios.get(
+        "/api/delivery-options?expand=estimateDeliveryTime",
+      );
+      setDeliveryOptions(response.data);
+
+      response = await axios.get("/api/payment-summary");
+      setPaymentSummary(response.data);
+    };
+    fetchCheckoutData();
+  }, []);
 
   return (
     <>
@@ -168,6 +170,25 @@ export function CheckoutPage({ cart }) {
             )}
           </div>
         </div>
+        {/* created by me */}
+        <button
+          className="button-secondary"
+          onClick={async () => {
+            const confirmClear = window.confirm(
+              "Are you sure you want to clear your cart?",
+            );
+            if (!confirmClear) return;
+
+            try {
+              await axios.delete("/api/cart-items");
+              await loadCart();
+            } catch (error) {
+              console.error("Failed to clear cart:", error);
+            }
+          }}
+        >
+          Clear Cart
+        </button>
       </div>
     </>
   );
